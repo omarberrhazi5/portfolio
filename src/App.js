@@ -1,23 +1,33 @@
 import React, { useState, useEffect, useRef } from "react";
 import profilePic from "./assets/images/profile.jpg";
-
-// ✅ Project Images (PUT YOUR 6 IMAGES HERE)
-import p1 from "./assets/projects/p1.jpg";
-import p2 from "./assets/projects/p2.jpg";
-import p3 from "./assets/projects/p3.jpg";
-import p4 from "./assets/projects/p4.jpg";
-import p5 from "./assets/projects/p5.jpg";
-import p6 from "./assets/projects/p6.jpg";
+import edutrackImg from "./assets/images/edutrack.jpg";
+import srmTazaImg from "./assets/images/srm-taza.jpg";
+import { FaWhatsapp } from "react-icons/fa";
+import {
+  SiCss3,
+  SiExpress,
+  SiGit,
+  SiGithub,
+  SiHtml5,
+  SiJavascript,
+  SiLaravel,
+  SiMysql,
+  SiPhp,
+  SiPostman,
+  SiReact,
+  SiSqlite,
+  SiTailwindcss,
+} from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
 
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import {
   Github,
-  Linkedin,
   Mail,
+  Download,
   ExternalLink,
   Layout,
   Database,
-  ChevronDown,
   ArrowUp,
   Cpu,
   Send,
@@ -25,63 +35,165 @@ import {
   Server,
 } from "lucide-react";
 
-// --- DATA: Projects ---
+const projectLinks = {
+  secteurSrmTaza: {
+    live: "#",
+    source: "https://github.com/omarberrhazi5/RADEETA-Management-System",
+  },
+  eduTrackAssets: {
+    live: "#",
+    source: "https://github.com/omarberrhazi5/edutrack-assets",
+  },
+};
+
+const contactEmail = "omarberrhazi5@gmail.com";
+
+const socialLinks = [
+  {
+    name: "WhatsApp",
+    href: "https://wa.me/212679622139",
+    icon: "whatsapp",
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/omar.ber.562",
+    icon: "facebook",
+  },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com/@dev_symphony?_r=1&_t=ZS-99t5tKwJSvC",
+    icon: "tiktok",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/omar__ber?stkn=N3R6bXQwdTZpczJv",
+    icon: "instagram",
+  },
+  {
+    name: "Gmail",
+    href: `mailto:${contactEmail}`,
+    icon: "gmail",
+  },
+];
+
 const projectsData = [
   {
     id: 1,
-    title: "Task Manager Pro",
-    desc: "Advanced productivity dashboard with drag-and-drop task management.",
-    tech: ["React", "Redux", "Tailwind"],
-    image: p1,
-    link: "#",
-    github: "#",
+    title: "Sector Management - SRM Taza",
+    type: "Full Stack Web Application",
+    badge: "Full Stack",
+    desc: "A management system for SRM Taza sectors, customers, meters, outages, repairs, readings, and billing.",
+    detail:
+      "A web application for managing sectors, customers, meters, outages, repairs, readings, and billing. It also includes authentication, role management, an interactive map, and export features.",
+    tech: ["Laravel", "React", "MySQL", "REST API", "Tailwind CSS", "Leaflet"],
+    features: [
+      "Customer management",
+      "Sector management",
+      "Meter management",
+      "Outage management",
+      "Repair management",
+      "Meter readings",
+      "Billing",
+      "Payment management",
+      "Authentication",
+      "Roles and permissions",
+      "Interactive Leaflet map",
+      "PDF export",
+      "Excel export",
+    ],
+    image: srmTazaImg,
+    link: projectLinks.secteurSrmTaza.live,
+    github: projectLinks.secteurSrmTaza.source,
   },
   {
     id: 2,
-    title: "E-commerce Dashboard",
-    desc: "Full-scale admin panel with real-time analytics and inventory tracking.",
-    tech: ["Laravel", "MySQL", "React"],
-    image: p2,
-    link: "#",
-    github: "#",
-  },
-  {
-    id: 3,
-    title: "Restaurant Landing Page",
-    desc: "Modern, high-conversion landing page for high-end dining experiences.",
-    tech: ["React", "Framer Motion"],
-    image: p3,
-    link: "#",
-    github: "#",
-  },
-  {
-    id: 4,
-    title: "Student CRUD App",
-    desc: "A robust educational management system focused on speed and simplicity.",
-    tech: ["Bootstrap", "PHP", "MySQL"],
-    image: p4,
-    link: "#",
-    github: "#",
-  },
-  {
-    id: 5,
-    title: "Portfolio v1",
-    desc: "The predecessor to this site, exploring experimental 3D UI layouts.",
-    tech: ["React", "GSAP"],
-    image: p5,
-    link: "#",
-    github: "#",
-  },
-  {
-    id: 6,
-    title: "Chat App UI",
-    desc: "Real-time messaging interface with multi-theme support and rich media.",
-    tech: ["React", "Tailwind", "Firebase"],
-    image: p6,
-    link: "#",
-    github: "#",
+    title: "EduTrack Assets",
+    type: "Full Stack Web Application",
+    badge: "Full Stack",
+    desc: "An asset management web application for equipment, assignments, maintenance, incidents, and users.",
+    detail:
+      "A full-stack web application for tracking equipment, assignments, maintenance, incidents, users, and dashboards.",
+    tech: ["Laravel", "React", "MySQL", "Tailwind CSS", "REST API"],
+    features: [
+      "Equipment management",
+      "Assignment management",
+      "Maintenance management",
+      "Incident management",
+      "QR codes",
+      "User management",
+      "Dashboard",
+      "Authentication",
+      "Role management",
+    ],
+    image: edutrackImg,
+    link: projectLinks.eduTrackAssets.live,
+    github: projectLinks.eduTrackAssets.source,
   },
 ];
+
+const BrandIcon = ({ icon, size = 20 }) => {
+  const commonProps = {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    "aria-hidden": "true",
+  };
+
+  const icons = {
+    whatsapp: <FaWhatsapp size={size} aria-hidden="true" />,
+    facebook: (
+      <svg {...commonProps}>
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z" />
+      </svg>
+    ),
+    tiktok: (
+      <svg {...commonProps}>
+        <path d="M14 3v10.5a4.5 4.5 0 1 1-4.5-4.5" />
+        <path d="M14 3a6 6 0 0 0 6 6" />
+      </svg>
+    ),
+    instagram: (
+      <svg {...commonProps}>
+        <rect width="18" height="18" x="3" y="3" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <path d="M17.5 6.5h.01" />
+      </svg>
+    ),
+    gmail: <Mail size={size} aria-hidden="true" />,
+  };
+
+  return icons[icon] || null;
+};
+
+const ProjectImage = ({ project }) => (
+  <img
+    src={project.image}
+    alt={project.title}
+    className="h-56 w-full object-cover transition-transform duration-700 group-hover:scale-105 md:h-64"
+  />
+);
+
+const SocialIconLinks = ({ className = "" }) => (
+  <div className={`flex flex-wrap items-center gap-3 ${className}`}>
+    {socialLinks.map((social) => (
+      <a
+        key={social.name}
+        href={social.href}
+        target={social.href.startsWith("http") ? "_blank" : undefined}
+        rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+        aria-label={social.name}
+        className="w-11 h-11 glass rounded-xl flex items-center justify-center text-white/60 border border-white/10 hover:text-cyan-300 hover:border-cyan-400/40 hover:-translate-y-1 hover:shadow-[0_0_18px_rgba(6,182,212,0.22)] transition-all duration-300"
+      >
+        <BrandIcon icon={social.icon} size={20} />
+      </a>
+    ))}
+  </div>
+);
 
 // --- STYLES ---
 const CustomStyles = () => (
@@ -271,14 +383,41 @@ const Preloader = () => (
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const sectionIds = ["home", "about", "projects", "skills", "contact"];
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+
+      const activationLine = window.innerHeight * 0.35;
+      let currentSection = "home";
+      sectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= activationLine) {
+          currentSection = id;
+        }
+      });
+      setActiveSection(currentSection);
+    };
+
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll);
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
 
-  const navLinks = ["Home", "About", "Projects", "Skills", "Contact"];
+  const navLinks = [
+    { label: "Home", id: "home" },
+    { label: "About", id: "about" },
+    { label: "Projects", id: "projects" },
+    { label: "Skills", id: "skills" },
+    { label: "Contact", id: "contact" },
+  ];
 
   return (
     <nav
@@ -297,11 +436,12 @@ const Navbar = () => {
         <div className="hidden md:flex space-x-10 text-sm font-medium tracking-widest uppercase">
           {navLinks.map((link) => (
             <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              className="hover:text-cyan-400 transition-colors opacity-80 hover:opacity-100"
+              key={link.id}
+              href={`#${link.id}`}
+              aria-current={activeSection === link.id ? "location" : undefined}
+              className={`transition-colors ${activeSection === link.id ? "text-cyan-300 opacity-100" : "opacity-80 hover:text-cyan-400 hover:opacity-100"}`}
             >
-              {link}
+              {link.label}
             </a>
           ))}
         </div>
@@ -335,12 +475,13 @@ const Navbar = () => {
 
             {navLinks.map((link) => (
               <a
-                key={link}
+                key={link.id}
                 onClick={() => setMobileMenuOpen(false)}
-                href={`#${link.toLowerCase()}`}
-                className="hover:text-purple-500"
+                href={`#${link.id}`}
+                aria-current={activeSection === link.id ? "location" : undefined}
+                className={activeSection === link.id ? "text-cyan-300" : "hover:text-purple-500"}
               >
-                {link}
+                {link.label}
               </a>
             ))}
           </motion.div>
@@ -353,7 +494,7 @@ const Navbar = () => {
 const Hero = ({ profileImg }) => {
   const [typing, setTyping] = useState("");
   const fullText =
-    "I build modern, fast and scalable web applications with React & Laravel.";
+    "I design and build modern web applications with React, Laravel, and MySQL.";
 
   useEffect(() => {
     let i = 0;
@@ -377,18 +518,22 @@ const Hero = ({ profileImg }) => {
           transition={{ duration: 0.8 }}
         >
           <h2 className="text-cyan-400 font-bold tracking-[0.3em] uppercase mb-4 text-sm">
-            Full-Stack Developer
+            Full Stack Web Developer
           </h2>
 
           <h1 className="text-7xl md:text-8xl font-black mb-6 tracking-tighter leading-none">
             Omar <br />
-            <span className="text-gradient">Berrhazi</span>
+            <span className="text-gradient">BERRHAZI</span>
           </h1>
 
-          <p className="text-xl text-gray-400 font-light mb-10 max-w-lg h-[60px]">
+          <p className="text-xl text-gray-400 font-light mb-4 max-w-lg min-h-[60px]">
             {typing}
             <span className="inline-block w-[2px] h-6 bg-purple-500 animate-pulse ml-1" />
           </p>
+
+          <div className="inline-flex items-center gap-2 mb-10 px-4 py-2 glass rounded-full border border-cyan-400/20 text-cyan-300 text-sm font-semibold">
+            Available for freelance work
+          </div>
 
           <div className="flex gap-4 flex-wrap">
             <MagneticButton>
@@ -396,7 +541,7 @@ const Hero = ({ profileImg }) => {
                 href="#projects"
                 className="px-8 py-4 bg-gradient-neon rounded-full font-bold text-sm tracking-widest uppercase hover:shadow-[0_0_20px_rgba(139,92,246,0.6)] transition-all"
               >
-                View Projects
+                View My Projects
               </a>
             </MagneticButton>
             <MagneticButton>
@@ -407,29 +552,21 @@ const Hero = ({ profileImg }) => {
                 Contact Me
               </a>
             </MagneticButton>
+            <MagneticButton>
+              <a
+                href="/Omar-Berrhazi-CV.pdf"
+                download="Omar-Berrhazi-CV.pdf"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-cyan-400/40 rounded-full font-bold text-sm tracking-widest uppercase text-cyan-300 hover:bg-cyan-400 hover:text-black transition-all"
+              >
+                <Download size={16} aria-hidden="true" />
+                Download CV
+              </a>
+            </MagneticButton>
           </div>
 
           <div className="flex gap-6 mt-12 opacity-50">
             <a
-              href="https://github.com"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-purple-400 hover:opacity-100 transition-all"
-              aria-label="Github"
-            >
-              <Github size={24} />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-purple-400 hover:opacity-100 transition-all"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={24} />
-            </a>
-            <a
-              href="mailto:omarberrhazi5@outlook.com"
+              href={`mailto:${contactEmail}`}
               className="hover:text-purple-400 hover:opacity-100 transition-all"
               aria-label="Email"
             >
@@ -459,16 +596,6 @@ const Hero = ({ profileImg }) => {
         </motion.div>
       </div>
 
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/30 cursor-pointer"
-        onClick={() => document.getElementById("about")?.scrollIntoView()}
-        role="button"
-        aria-label="Scroll down"
-      >
-        <ChevronDown size={32} />
-      </motion.div>
     </section>
   );
 };
@@ -477,18 +604,18 @@ const About = ({ profileImg }) => {
   const highlights = [
     {
       icon: <Layout />,
-      title: "Clean UI/UX",
-      text: "Pixel-perfect implementation of modern design systems.",
+      title: "OFPPT Training",
+      text: "Specialized Technician in Full Stack Digital Development.",
     },
     {
       icon: <Server />,
-      title: "Laravel REST APIs",
-      text: "Secure, performant and well-documented backend services.",
+      title: "Full Stack Development",
+      text: "Web applications with Laravel, React, MySQL, and REST APIs.",
     },
     {
       icon: <Cpu />,
-      title: "Redux State",
-      text: "Managing complex application logic with scalable state.",
+      title: "Available",
+      text: "Based in Morocco and available for freelance projects.",
     },
   ];
 
@@ -499,17 +626,17 @@ const About = ({ profileImg }) => {
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <div className="order-2 lg:order-1">
               <h4 className="text-purple-500 font-bold mb-4 uppercase tracking-widest text-sm">
-                Background
+                About
               </h4>
               <h2 className="text-5xl font-bold mb-8">
-                Crafting Digital{" "}
-                <span className="text-gradient">Masterpieces</span>
+                Omar <span className="text-gradient">BERRHAZI</span>
               </h2>
               <p className="text-lg text-gray-400 leading-relaxed mb-10">
-                I’m Omar Berrhazi, a passionate full-stack developer focused on
-                building clean user interfaces and powerful backend systems. I
-                enjoy turning complex ideas into simple, modern and performant web
-                applications.
+                I am Omar BERRHAZI, a Full Stack Web Developer specializing in
+                designing and building modern web applications. Trained in Full
+                Stack Digital Development at OFPPT, I work primarily with
+                Laravel, React, and MySQL. I enjoy turning business needs into
+                simple, modern, high-performing web applications.
               </p>
 
               <div className="grid gap-6">
@@ -532,15 +659,16 @@ const About = ({ profileImg }) => {
 
             <div className="order-1 lg:order-2 flex justify-center">
               <div className="relative w-[300px] h-[300px]">
+                <div className="absolute -inset-8 rounded-full bg-gradient-to-br from-purple-500/30 via-transparent to-cyan-400/30 blur-2xl" />
                 <div className="absolute inset-0 rounded-full p-2 border-2 border-dashed border-purple-500/30 animate-[spin_20s_linear_infinite]">
                   <div className="absolute inset-0 rounded-full border-t-2 border-cyan-400/50" />
                 </div>
 
-                <div className="absolute inset-3 rounded-full overflow-hidden border-2 border-white/10 shadow-2xl glass">
+                <div className="absolute inset-3 rounded-full overflow-hidden border-2 border-cyan-200/30 bg-slate-950 p-1 shadow-[0_0_35px_rgba(34,211,238,0.22)]">
                   <img
                     src={profileImg}
                     alt="About Profile"
-                    className="w-full h-full object-cover grayscale"
+                    className="h-full w-full rounded-full object-cover grayscale transition duration-500 hover:grayscale-0"
                   />
                 </div>
               </div>
@@ -558,31 +686,32 @@ const Projects = () => (
       <SectionReveal>
         <div className="text-center mb-20">
           <h2 className="text-5xl font-bold mb-4">
-            Featured <span className="text-gradient">Projects</span>
+            My <span className="text-gradient">Projects</span>
           </h2>
           <div className="w-24 h-1 bg-gradient-neon mx-auto rounded-full" />
         </div>
       </SectionReveal>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
         {projectsData.map((project) => (
           <SectionReveal key={project.id}>
             <motion.div
               whileHover={{ y: -10 }}
-              className="glass rounded-3xl overflow-hidden group border border-white/5 hover:border-purple-500/30 transition-all duration-500"
+              className="glass rounded-3xl overflow-hidden group border border-white/5 hover:border-purple-500/30 transition-all duration-500 h-full"
             >
-              <div className="h-64 bg-gray-900 overflow-hidden relative">
+              <div className="bg-gray-900 overflow-hidden relative">
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10" />
 
-                {/* ✅ PROJECT IMAGE FROM YOUR ASSETS */}
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                />
+                <ProjectImage project={project} />
 
                 <div className="absolute bottom-6 left-6 z-20">
+                  <span className="inline-block text-[10px] uppercase font-bold tracking-widest bg-cyan-400/15 text-cyan-300 px-3 py-1 rounded-full mb-3">
+                    {project.badge}
+                  </span>
                   <h3 className="text-2xl font-bold mb-2">{project.title}</h3>
+                  <p className="text-xs uppercase tracking-widest text-white/50 mb-3">
+                    {project.type}
+                  </p>
                   <div className="flex gap-2 flex-wrap">
                     {project.tech.map((t) => (
                       <span
@@ -598,22 +727,35 @@ const Projects = () => (
 
               <div className="p-8">
                 <p className="text-gray-400 text-sm mb-8 leading-relaxed">
-                  {project.desc}
+                  {project.detail || project.desc}
                 </p>
 
-                <div className="flex justify-between items-center">
+                <div className="flex flex-wrap gap-2 mb-8">
+                  {project.features.map((feature) => (
+                    <span
+                      key={feature}
+                      className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-semibold text-gray-400"
+                    >
+                      {feature}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex justify-between items-center gap-4">
                   <a
                     href={project.link}
                     className="flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-white transition-colors"
                   >
-                    Live Demo <ExternalLink size={14} />
+                    View Project <ExternalLink size={14} />
                   </a>
                   <a
                     href={project.github}
-                    className="text-white/50 hover:text-white transition-colors"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-sm font-bold text-white/50 hover:text-white transition-colors"
                     aria-label="Github repo"
                   >
-                    <Github size={20} />
+                    Source Code <Github size={18} />
                   </a>
                 </div>
               </div>
@@ -630,22 +772,40 @@ const Skills = () => {
     {
       title: "Frontend",
       icon: <Globe size={24} />,
-      items: ["React", "Redux Toolkit", "Tailwind", "Bootstrap 5"],
+      items: [
+        { name: "React", icon: <SiReact /> },
+        { name: "JavaScript", icon: <SiJavascript /> },
+        { name: "HTML", icon: <SiHtml5 /> },
+        { name: "CSS", icon: <SiCss3 /> },
+        { name: "Tailwind CSS", icon: <SiTailwindcss /> },
+      ],
     },
     {
       title: "Backend",
       icon: <Server size={24} />,
-      items: ["Laravel", "REST APIs", "PHP", "Node.js"],
+      items: [
+        { name: "Laravel", icon: <SiLaravel /> },
+        { name: "PHP", icon: <SiPhp /> },
+        { name: "REST API", icon: <SiExpress /> },
+      ],
     },
     {
       title: "Database",
       icon: <Database size={24} />,
-      items: ["MySQL", "MongoDB", "PostgreSQL"],
+      items: [
+        { name: "MySQL", icon: <SiMysql /> },
+        { name: "SQL", icon: <SiSqlite /> },
+      ],
     },
     {
       title: "Tools",
       icon: <Cpu size={24} />,
-      items: ["Git", "VS Code", "Postman", "Docker"],
+      items: [
+        { name: "Git", icon: <SiGit /> },
+        { name: "GitHub", icon: <SiGithub /> },
+        { name: "Postman", icon: <SiPostman /> },
+        { name: "VS Code", icon: <VscVscode /> },
+      ],
     },
   ];
 
@@ -655,10 +815,10 @@ const Skills = () => {
         <SectionReveal>
           <div className="text-center mb-20">
             <h2 className="text-5xl font-bold mb-4">
-              Technical <span className="text-gradient">Arsenal</span>
+            My <span className="text-gradient">Skills</span>
             </h2>
             <p className="text-gray-500 uppercase tracking-widest text-xs">
-              Modern Tech Stack
+              Core Technologies
             </p>
           </div>
         </SectionReveal>
@@ -674,10 +834,11 @@ const Skills = () => {
                 <div className="flex flex-wrap justify-center gap-2">
                   {cat.items.map((skill) => (
                     <span
-                      key={skill}
-                      className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-semibold text-gray-400 hover:text-white hover:border-white/30 transition-all cursor-default"
+                      key={skill.name}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs font-semibold text-gray-400 hover:text-white hover:border-white/30 hover:-translate-y-0.5 transition-all cursor-default"
                     >
-                      {skill}
+                      <span className="text-sm" aria-hidden="true">{skill.icon}</span>
+                      {skill.name}
                     </span>
                   ))}
                 </div>
@@ -690,7 +851,48 @@ const Skills = () => {
   );
 };
 
-const Contact = () => (
+const Contact = () => {
+  const [formStatus, setFormStatus] = useState({ type: "", message: "" });
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+
+    setFormStatus({ type: "", message: "" });
+    const formData = new FormData(form);
+    const name = String(formData.get("from_name") || "").trim();
+    const email = String(formData.get("reply_to") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    if (!name || !email || !message) {
+      setFormStatus({
+        type: "error",
+        message: "Please enter your name, a valid email address, and a message.",
+      });
+      return;
+    }
+
+    const whatsappMessage = `Hello, I’d like to discuss a project.\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+    const whatsappUrl = `https://wa.me/212679622139?text=${encodeURIComponent(whatsappMessage)}`;
+    const whatsappWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+    if (!whatsappWindow) {
+      setFormStatus({
+        type: "error",
+        message: "WhatsApp couldn't be opened automatically. Use this link to continue:",
+        link: whatsappUrl,
+      });
+      return;
+    }
+
+    setFormStatus({
+      type: "success",
+      message: "WhatsApp opened with your message. Please press Send in WhatsApp to send it.",
+    });
+  };
+
+  return (
   <section id="contact" className="py-32 px-6 bg-black/50">
     <div className="container mx-auto max-w-5xl">
       <div className="glass p-12 md:p-20 rounded-[3rem] border border-white/5 relative overflow-hidden">
@@ -700,21 +902,37 @@ const Contact = () => (
         <div className="grid lg:grid-cols-2 gap-16">
           <SectionReveal>
             <h2 className="text-5xl font-bold mb-6">
-              Let's build <br />
-              something <span className="text-gradient">Great</span>.
+              Let's Talk About <br />
+              Your <span className="text-gradient">Project</span>.
             </h2>
             <p className="text-gray-400 mb-10 text-lg">
-              Currently open for new projects and collaborations. If you have an
-              idea, let's bring it to life.
+              Available for freelance projects &amp; full-time opportunities in
+              web development, full-stack applications, REST APIs, dashboards,
+              and web application maintenance.
             </p>
 
             <div className="space-y-6">
-              <div className="flex items-center gap-4 text-gray-300">
+              <a
+                href="https://wa.me/212679622139"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 text-gray-300 transition-colors hover:text-cyan-300"
+              >
+                <div className="w-12 h-12 glass rounded-xl flex items-center justify-center text-purple-400">
+                  <FaWhatsapp />
+                </div>
+                06 79 62 21 39
+              </a>
+
+              <a
+                href={`mailto:${contactEmail}`}
+                className="flex items-center gap-4 text-gray-300 transition-colors hover:text-cyan-300"
+              >
                 <div className="w-12 h-12 glass rounded-xl flex items-center justify-center text-purple-400">
                   <Mail />
                 </div>
-                omarberrhazi5@outlook.com
-              </div>
+                {contactEmail}
+              </a>
 
               <div className="flex items-center gap-4 text-gray-300">
                 <div className="w-12 h-12 glass rounded-xl flex items-center justify-center text-cyan-400">
@@ -723,39 +941,66 @@ const Contact = () => (
                 Morocco
               </div>
             </div>
+
+            <SocialIconLinks className="mt-8" />
           </SectionReveal>
 
           <SectionReveal>
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid md:grid-cols-2 gap-6">
                 <input
+                  name="from_name"
                   type="text"
-                  placeholder="Your Name"
+                  placeholder="Name"
+                  autoComplete="name"
+                  required
                   className="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:outline-none focus:border-purple-500 transition-colors"
                 />
                 <input
+                  name="reply_to"
                   type="email"
-                  placeholder="Your Email"
+                  placeholder="Email"
+                  autoComplete="email"
+                  required
                   className="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:outline-none focus:border-purple-500 transition-colors"
                 />
               </div>
 
+              <input
+                name="subject"
+                type="text"
+                placeholder="Subject"
+                required
+                className="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:outline-none focus:border-purple-500 transition-colors"
+              />
+
               <textarea
+                name="message"
                 placeholder="Message"
                 rows="5"
+                required
                 className="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:outline-none focus:border-purple-500 transition-colors"
               />
 
               <button className="w-full py-5 bg-gradient-neon rounded-xl font-bold uppercase tracking-widest text-sm flex items-center justify-center gap-3 hover:shadow-xl transition-all">
-                Send Message <Send size={18} />
+                Open WhatsApp <Send size={18} />
               </button>
+              {formStatus.message && (
+                <p role="status" aria-live="polite" className={formStatus.type === "success" ? "text-sm text-emerald-300" : "text-sm text-rose-300"}>
+                  {formStatus.message}
+                  {formStatus.link && (
+                    <> <a className="underline" href={formStatus.link} target="_blank" rel="noopener noreferrer">Open WhatsApp</a></>
+                  )}
+                </p>
+              )}
             </form>
           </SectionReveal>
         </div>
       </div>
     </div>
   </section>
-);
+  );
+};
 
 const CustomCursor = () => {
   const dotRef = useRef(null);
@@ -872,8 +1117,9 @@ export default function App() {
       </main>
 
       <footer className="py-12 border-t border-white/5 text-center px-6">
+        <SocialIconLinks className="justify-center mb-6" />
         <p className="text-gray-500 text-sm tracking-widest uppercase">
-          © 2026 Omar Berrhazi — Built with React + Tailwind + Framer
+          (c) 2026 Omar BERRHAZI - Full Stack Web Developer
         </p>
       </footer>
 

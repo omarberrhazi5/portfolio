@@ -7,22 +7,22 @@ function Navbar() {
       <ul className="flex gap-6">
         <li>
           <a href="#home" className="hover:text-blue-500">
-            Accueil
+            Home
           </a>
         </li>
         <li>
           <a href="#about" className="hover:text-blue-500">
-            À propos
-          </a>
-        </li>
-        <li>
-          <a href="#skills" className="hover:text-blue-500">
-            Compétences
+            About
           </a>
         </li>
         <li>
           <a href="#projects" className="hover:text-blue-500">
-            Projets
+            Projects
+          </a>
+        </li>
+        <li>
+          <a href="#skills" className="hover:text-blue-500">
+            Skills
           </a>
         </li>
         <li>

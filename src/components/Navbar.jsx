@@ -11,22 +11,22 @@ export default function Navbar() {
         <ul className="hidden md:flex space-x-8 font-medium text-gray-700">
           <li>
             <a href="#home" className="hover:text-blue-600 transition">
-              Accueil
+              Home
             </a>
           </li>
           <li>
             <a href="#about" className="hover:text-blue-600 transition">
-              À propos
-            </a>
-          </li>
-          <li>
-            <a href="#skills" className="hover:text-blue-600 transition">
-              Compétences
+              About
             </a>
           </li>
           <li>
             <a href="#projects" className="hover:text-blue-600 transition">
-              Projets
+              Projects
+            </a>
+          </li>
+          <li>
+            <a href="#skills" className="hover:text-blue-600 transition">
+              Skills
             </a>
           </li>
           <li>
@@ -37,7 +37,7 @@ export default function Navbar() {
         </ul>
 
         <button className="md:hidden bg-blue-600 text-white px-3 py-2 rounded-lg">
-          ☰
+          Menu
         </button>
       </div>
     </nav>
