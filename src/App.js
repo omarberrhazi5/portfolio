@@ -535,28 +535,28 @@ const Hero = ({ profileImg }) => {
             Available for freelance work
           </div>
 
-          <div className="flex gap-4 flex-wrap">
-            <MagneticButton>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <MagneticButton className="w-full sm:w-auto">
               <a
                 href="#projects"
-                className="px-8 py-4 bg-gradient-neon rounded-full font-bold text-sm tracking-widest uppercase hover:shadow-[0_0_20px_rgba(139,92,246,0.6)] transition-all"
+                className="block w-full text-center px-8 py-4 bg-gradient-neon rounded-full font-bold text-sm tracking-widest uppercase hover:shadow-[0_0_20px_rgba(139,92,246,0.6)] transition-all sm:whitespace-nowrap"
               >
                 View My Projects
               </a>
             </MagneticButton>
-            <MagneticButton>
+            <MagneticButton className="w-full sm:w-auto">
               <a
                 href="#contact"
-                className="px-8 py-4 border border-white/20 rounded-full font-bold text-sm tracking-widest uppercase hover:bg-white hover:text-black transition-all"
+                className="block w-full text-center px-8 py-4 border border-white/20 rounded-full font-bold text-sm tracking-widest uppercase hover:bg-white hover:text-black transition-all sm:whitespace-nowrap"
               >
                 Contact Me
               </a>
             </MagneticButton>
-            <MagneticButton>
+            <MagneticButton className="w-full sm:w-auto">
               <a
                 href="/Omar-Berrhazi-CV.pdf"
                 download="Omar-Berrhazi-CV.pdf"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-cyan-400/40 rounded-full font-bold text-sm tracking-widest uppercase text-cyan-300 hover:bg-cyan-400 hover:text-black transition-all"
+                className="flex w-full items-center justify-center gap-2 text-center px-8 py-4 border border-cyan-400/40 rounded-full font-bold text-sm tracking-widest uppercase text-cyan-300 hover:bg-cyan-400 hover:text-black transition-all sm:whitespace-nowrap"
               >
                 <Download size={16} aria-hidden="true" />
                 Download CV
@@ -564,15 +564,6 @@ const Hero = ({ profileImg }) => {
             </MagneticButton>
           </div>
 
-          <div className="flex gap-6 mt-12 opacity-50">
-            <a
-              href={`mailto:${contactEmail}`}
-              className="hover:text-purple-400 hover:opacity-100 transition-all"
-              aria-label="Email"
-            >
-              <Mail size={24} />
-            </a>
-          </div>
         </motion.div>
 
         <motion.div
