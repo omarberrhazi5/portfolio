@@ -3,10 +3,8 @@ import React from "react";
 export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md shadow-md z-50">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-blue-600">
-          Omar<span className="text-gray-800">Portfolio</span>
-        </h1>
+      <div className="w-full px-6 md:px-12 py-4 flex justify-between items-center">
+        <h1 className="text-2xl font-bold text-blue-600">OB</h1>
 
         <ul className="hidden md:flex space-x-8 font-medium text-gray-700">
           <li>

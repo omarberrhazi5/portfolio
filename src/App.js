@@ -315,7 +315,7 @@ const SectionReveal = ({ children }) => (
   <motion.div
     initial={{ opacity: 0, y: 50 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-100px" }}
+    viewport={{ once: true, amount: 0.15 }}
     transition={{ duration: 0.8, ease: "easeOut" }}
   >
     {children}
@@ -425,7 +425,7 @@ const Navbar = () => {
         scrolled ? "py-4 glass border-b border-white/5" : "py-8 bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-6 flex justify-between items-center">
+      <div className="w-full px-6 md:px-12 flex justify-between items-center">
         <motion.a
           href="#home"
           className="text-2xl font-black tracking-tighter hover:text-purple-400 transition-colors"
@@ -511,7 +511,7 @@ const Hero = ({ profileImg }) => {
       id="home"
       className="min-h-screen flex items-center relative pt-20 px-6 overflow-hidden"
     >
-      <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center z-10">
+      <div className="w-full max-w-screen-2xl mx-auto grid md:grid-cols-2 gap-12 items-center z-10">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
@@ -535,11 +535,11 @@ const Hero = ({ profileImg }) => {
             Available for freelance work
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <MagneticButton className="w-full sm:w-auto">
               <a
                 href="#projects"
-                className="block w-full text-center px-8 py-4 bg-gradient-neon rounded-full font-bold text-sm tracking-widest uppercase hover:shadow-[0_0_20px_rgba(139,92,246,0.6)] transition-all sm:whitespace-nowrap"
+                className="block w-full text-center px-5 sm:px-8 py-4 bg-gradient-neon rounded-full font-bold text-sm tracking-widest uppercase whitespace-nowrap hover:shadow-[0_0_20px_rgba(139,92,246,0.6)] transition-all"
               >
                 View My Projects
               </a>
@@ -547,7 +547,7 @@ const Hero = ({ profileImg }) => {
             <MagneticButton className="w-full sm:w-auto">
               <a
                 href="#contact"
-                className="block w-full text-center px-8 py-4 border border-white/20 rounded-full font-bold text-sm tracking-widest uppercase hover:bg-white hover:text-black transition-all sm:whitespace-nowrap"
+                className="block w-full text-center px-5 sm:px-8 py-4 border border-white/20 rounded-full font-bold text-sm tracking-widest uppercase whitespace-nowrap hover:bg-white hover:text-black transition-all"
               >
                 Contact Me
               </a>
@@ -556,7 +556,7 @@ const Hero = ({ profileImg }) => {
               <a
                 href="/Omar-Berrhazi-CV.pdf"
                 download="Omar-Berrhazi-CV.pdf"
-                className="flex w-full items-center justify-center gap-2 text-center px-8 py-4 border border-cyan-400/40 rounded-full font-bold text-sm tracking-widest uppercase text-cyan-300 hover:bg-cyan-400 hover:text-black transition-all sm:whitespace-nowrap"
+                className="flex w-full items-center justify-center gap-2 text-center px-5 sm:px-8 py-4 border border-cyan-400/40 rounded-full font-bold text-sm tracking-widest uppercase whitespace-nowrap text-cyan-300 hover:bg-cyan-400 hover:text-black transition-all"
               >
                 <Download size={16} aria-hidden="true" />
                 Download CV
@@ -572,7 +572,7 @@ const Hero = ({ profileImg }) => {
           transition={{ duration: 1, delay: 0.2 }}
           className="relative flex justify-center"
         >
-          <div className="relative w-[320px] h-[400px] md:w-[450px] md:h-[550px] group">
+          <div className="relative aspect-[9/11] w-full max-w-[450px] group">
             <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-cyan-500/20 blur-2xl rounded-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
             <div className="absolute -inset-1 bg-gradient-to-tr from-purple-500/50 to-cyan-500/50 rounded-3xl blur opacity-20 group-hover:opacity-40" />
             <div className="relative h-full w-full rounded-3xl border border-white/10 overflow-hidden glass">
