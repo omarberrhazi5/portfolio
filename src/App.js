@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import profilePic from "./assets/images/profile.jpg";
 import edutrackImg from "./assets/images/edutrack.jpg";
 import srmTazaImg from "./assets/images/srm-taza.jpg";
+import tayriPerfumesImg from "./assets/images/tayri-perfumes.png";
 import { FaWhatsapp } from "react-icons/fa";
 import {
   SiCss3,
@@ -14,6 +15,7 @@ import {
   SiMysql,
   SiPhp,
   SiPostman,
+  SiPython,
   SiReact,
   SiSqlite,
   SiTailwindcss,
@@ -43,6 +45,10 @@ const projectLinks = {
   eduTrackAssets: {
     live: "#",
     source: "https://github.com/omarberrhazi5/edutrack-assets",
+  },
+  tayriPerfumes: {
+    live: null,
+    source: null,
   },
 };
 
@@ -129,6 +135,27 @@ const projectsData = [
     link: projectLinks.eduTrackAssets.live,
     github: projectLinks.eduTrackAssets.source,
   },
+  {
+    id: 3,
+    title: "Tayri Perfumes",
+    type: "Full Stack Web Application",
+    badge: "Full Stack",
+    desc: "A full-stack fragrance e-commerce storefront and order experience built with React, Tailwind CSS, a Laravel REST API, and MySQL, featuring live in-stock browsing, product filtering, customer orders, and a multi-language AI fragrance advisor.",
+    detail:
+      "A full-stack fragrance e-commerce storefront and order experience built with React, Tailwind CSS, a Laravel REST API, and MySQL. It offers live in-stock product browsing, filtering, customer orders, and Conseiller Tayri, a multi-language AI fragrance advisor with per-user and guest chat isolation, dir=auto RTL/LTR support, resilient upstream error and retry handling, and responsive mobile, tablet, and desktop layouts.",
+    tech: ["React", "Laravel", "MySQL", "Tailwind CSS", "REST API"],
+    features: [
+      "Product catalog",
+      "Order management",
+      "AI fragrance advisor",
+      "Multi-language support",
+      "Per-user chat isolation",
+      "Responsive UI",
+    ],
+    image: tayriPerfumesImg,
+    link: projectLinks.tayriPerfumes.live,
+    github: projectLinks.tayriPerfumes.source,
+  },
 ];
 
 const BrandIcon = ({ icon, size = 20 }) => {
@@ -170,13 +197,24 @@ const BrandIcon = ({ icon, size = 20 }) => {
   return icons[icon] || null;
 };
 
-const ProjectImage = ({ project }) => (
-  <img
-    src={project.image}
-    alt={project.title}
-    className="h-56 w-full object-cover transition-transform duration-700 group-hover:scale-105 md:h-64"
-  />
-);
+const ProjectImage = ({ project }) =>
+  project.image ? (
+    <img
+      src={project.image}
+      alt={project.title}
+      className="h-56 w-full object-cover transition-transform duration-700 group-hover:scale-105 md:h-64"
+    />
+  ) : (
+    <div
+      role="img"
+      aria-label={`${project.title} project preview`}
+      className="h-56 w-full bg-gradient-to-br from-amber-950 via-stone-900 to-black transition-transform duration-700 group-hover:scale-105 md:h-64"
+    >
+      <div className="flex h-full items-center justify-center border-y border-amber-200/10">
+        <span className="font-serif text-4xl tracking-[0.2em] text-amber-100/80">TAYRI</span>
+      </div>
+    </div>
+  );
 
 const SocialIconLinks = ({ className = "" }) => (
   <div className={`flex flex-wrap items-center gap-3 ${className}`}>
@@ -699,7 +737,7 @@ const Projects = () => (
                   <span className="inline-block text-[10px] uppercase font-bold tracking-widest bg-cyan-400/15 text-cyan-300 px-3 py-1 rounded-full mb-3">
                     {project.badge}
                   </span>
-                  <h3 className="text-2xl font-bold mb-2">{project.title}</h3>
+                  <h3 dir="auto" className="text-2xl font-bold mb-2">{project.title}</h3>
                   <p className="text-xs uppercase tracking-widest text-white/50 mb-3">
                     {project.type}
                   </p>
@@ -717,7 +755,7 @@ const Projects = () => (
               </div>
 
               <div className="p-8">
-                <p className="text-gray-400 text-sm mb-8 leading-relaxed">
+                <p dir="auto" className="text-gray-400 text-sm mb-8 leading-relaxed">
                   {project.detail || project.desc}
                 </p>
 
@@ -732,23 +770,29 @@ const Projects = () => (
                   ))}
                 </div>
 
-                <div className="flex justify-between items-center gap-4">
-                  <a
-                    href={project.link}
-                    className="flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-white transition-colors"
-                  >
-                    View Project <ExternalLink size={14} />
-                  </a>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm font-bold text-white/50 hover:text-white transition-colors"
-                    aria-label="Github repo"
-                  >
-                    Source Code <Github size={18} />
-                  </a>
-                </div>
+                {(project.link || project.github) && (
+                  <div className="flex justify-between items-center gap-4">
+                    {project.link && project.link !== "#" && (
+                      <a
+                        href={project.link}
+                        className="flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-white transition-colors"
+                      >
+                        View Project <ExternalLink size={14} />
+                      </a>
+                    )}
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-sm font-bold text-white/50 hover:text-white transition-colors"
+                        aria-label="Github repo"
+                      >
+                        Source Code <Github size={18} />
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </motion.div>
           </SectionReveal>
@@ -777,6 +821,7 @@ const Skills = () => {
       items: [
         { name: "Laravel", icon: <SiLaravel /> },
         { name: "PHP", icon: <SiPhp /> },
+        { name: "Python", icon: <SiPython /> },
         { name: "REST API", icon: <SiExpress /> },
       ],
     },
@@ -786,6 +831,7 @@ const Skills = () => {
       items: [
         { name: "MySQL", icon: <SiMysql /> },
         { name: "SQL", icon: <SiSqlite /> },
+        { name: "NoSQL", icon: <Database size={16} /> },
       ],
     },
     {

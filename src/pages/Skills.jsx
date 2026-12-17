@@ -9,10 +9,12 @@ import {
   SiMysql,
   SiPhp,
   SiPostman,
+  SiPython,
   SiReact,
   SiSqlite,
   SiTailwindcss,
 } from "react-icons/si";
+import { Database } from "lucide-react";
 import { VscVscode } from "react-icons/vsc";
 
 function Skills() {
@@ -32,6 +34,7 @@ function Skills() {
       skills: [
         { name: "Laravel", icon: <SiLaravel /> },
         { name: "PHP", icon: <SiPhp /> },
+        { name: "Python", icon: <SiPython /> },
         { name: "REST API", icon: <SiExpress /> },
       ],
     },
@@ -40,6 +43,7 @@ function Skills() {
       skills: [
         { name: "MySQL", icon: <SiMysql /> },
         { name: "SQL", icon: <SiSqlite /> },
+        { name: "NoSQL", icon: <Database size={16} /> },
       ],
     },
     {
